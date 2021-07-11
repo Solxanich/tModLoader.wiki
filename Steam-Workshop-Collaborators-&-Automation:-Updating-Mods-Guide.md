@@ -8,9 +8,13 @@ This method will likely not support the following:
 This guide assumes the following has already occurred/been procured:
 1) Your mod has been published via the in-game Publish option under Develop Mods by the Owner Steam Account. You've discovered that, unfortunately, the Owner Steam account is the only account that can modify the files. 
 2) You have access to the mod public info, either online or via downloading it
+
 2a) You will need the "Publish ID" for the item. This can found either as the last number in URL when you access the Workshop page online (for example: 2489412588 in https://steamcommunity.com/sharedfiles/filedetails/?id=2489412588); or by navigating to your Steam Library install location, and flipping through the steamapps\workshop\content\1281930\###### folders. Whichever ###### folder contains your mod, that same ###### is your publish ID. Other online resources for getting this value exist and can be searched at your leisure.
+
 2b) You will need the AppID of tmodloader. This is 1281930.
+
 2c) You will need SteamCMD. https://developer.valvesoftware.com/wiki/SteamCMD
+
 2d) The "Workshop.json" that can be found alongside the .tmod file when downloaded from the Workshop. 
 
 # Manual Guide. Recommended for familiarizing yourself.

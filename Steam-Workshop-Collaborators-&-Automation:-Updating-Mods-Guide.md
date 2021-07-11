@@ -28,7 +28,8 @@ This guide assumes the following has already occurred/been procured:
  "publishedfileid" "YourPublishID"
  "contentfolder" "D:\\Content\\workshopitem"
  "changenote" "Your Change Notes"
-}```
+}
+```
 
 ## Step 2: Updating the Mod
 For simplicity purposes, say you know the Owner account username and password, or have access to it through a secured means.

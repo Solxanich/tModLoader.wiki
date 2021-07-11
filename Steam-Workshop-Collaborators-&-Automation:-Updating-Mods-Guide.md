@@ -23,11 +23,17 @@ This guide assumes the following has already occurred/been procured:
 1) Create a .txt file, and rename its extension to .vdf
 2) Insert the following text in the file:
 ``"workshopitem"
+
 {
+
  "appid" "1281930"
+
  "publishedfileid" "YourPublishID"
+
  "contentfolder" "D:\\Content\\workshopitem"
+
  "changenote" "Your Change Notes"
+
 }``
 
 ## Step 2: Updating the Mod

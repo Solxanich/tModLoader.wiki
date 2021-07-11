@@ -1,0 +1,44 @@
+# Unknowns:
+This method will likely not support the following:
+1) Updating the "version" data as stored on the workshop itself as metadata. 
+2) Updating any other data outside of ChangeNotes and the files.
+
+# Getting Started
+This guide assumes the following has already occurred/been procured:
+1) Your mod has been published via the in-game Publish option under Develop Mods by the Owner Steam Account. You've discovered that, unfortunately, the Owner Steam account is the only account that can modify the files. 
+2) You have access to the mod public info, either online or via downloading it
+2a) You will need the "Publish ID" for the item. This can found either as the last number in URL when you access the Workshop page online (for example: 2489412588 in https://steamcommunity.com/sharedfiles/filedetails/?id=2489412588); or by navigating to your Steam Library install location, and flipping through the steamapps\workshop\content\1281930\###### folders. Whichever ###### folder contains your mod, that same ###### is your publish ID. Other online resources for getting this value exist and can be searched at your leisure.
+2b) You will need the AppID of tmodloader. This is 1281930.
+2c) You will need SteamCMD. https://developer.valvesoftware.com/wiki/SteamCMD
+2d) The "Workshop.json" that can be found alongside the .tmod file when downloaded from the Workshop. 
+
+# Manual Guide. Recommended for familiarizing yourself.
+## Step 1: Setup files
+### Prep the content file folder
+1) Build the .tmod file. 
+2) Create a folder called "{ModName} Content Folder"
+3) Place the .tmod file, and its matching "Workshop.json" file inside this folder.
+
+### Create the "{ModName}.vdf" file
+1) Create a .txt file, and rename its extension to .vdf
+2) Insert the following text in the file:
+`"workshopitem"`
+`{`
+ `"appid" "1281930"`
+ `"publishedfileid" "YourPublishID"`
+ `"contentfolder" "D:\\Content\\workshopitem"`
+ `"changenote" "Your Change Notes"`
+`}`
+
+## Step 2: Updating the Mod
+For simplicity purposes, say you know the Owner account username and password, or have access to it through a secured means.
+The owners account username is: myLoginName. The password is: myPassword.
+
+You can then use the following CommandLine input to update the Mod:
+`steamcmd.exe +login {myLoginName} {myPassword} +workshop_build_item {FileLocation}\{ModName}.vdf +quit`
+
+# Automation information
+For those seeking higher levels of integration and automation, you will notice that steamCMD can easily be automated with either batch or bash/shell scripts due to it supporting command line.
+Further still, mod building [something about command line mod building].
+As such, it is quite feasible to setup a script to perform all the manual actions, for a particular mod, and have it auto-update the mod on Workshop. 
+Expanding this concept further to something such as Github Actions, where one can store Password and Username via secrets alongside executing scripts, it becomes significantly easier to auto-build new releases of a mod while having multiple different contributors/collaborators.

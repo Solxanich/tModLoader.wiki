@@ -22,7 +22,8 @@ This guide assumes the following has already occurred/been procured:
 ### Create the "{ModName}.vdf" file
 1) Create a .txt file, and rename its extension to .vdf
 2) Insert the following text in the file:
-```"workshopitem"
+```
+"workshopitem"
 {
  "appid" "1281930"
  "publishedfileid" "YourPublishID"

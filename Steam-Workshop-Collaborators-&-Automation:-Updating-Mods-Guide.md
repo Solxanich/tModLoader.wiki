@@ -46,3 +46,5 @@ Further still, mod building [something about command line mod building].
 As such, it is quite feasible to setup a script to perform all the manual actions, for a particular mod, and have it auto-update the mod on Workshop. 
 
 Expanding this concept further to something such as Github Actions, where one can store Password and Username via secrets alongside executing scripts, it becomes significantly easier to auto-build new releases of a mod while having multiple different contributors/collaborators.
+
+However, do note that Steam Guard (ie 2 factor authentication) still applies in SteamCmd, so due consideration to this fact may be required.

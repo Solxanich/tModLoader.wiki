@@ -2,6 +2,7 @@
 This method will likely not support the following:
 1) Updating the "version" data as stored on the workshop itself as metadata. 
 2) Updating any other data outside of ChangeNotes and the files.
+3) Steam Guard could block automation
 
 # Getting Started
 This guide assumes the following has already occurred/been procured:

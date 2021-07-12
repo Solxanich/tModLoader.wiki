@@ -58,7 +58,7 @@ You can then use the following CommandLine input to update the Mod without needi
 `steamcmd.exe +login {myLoginName} +workshop_build_item {ModName}.vdf +quit`
 
 However, if you are security sensitive, you have the option to delete all the files SteamCmd generates, and use the following command anytime you want to update your mod. You'll have to provide your password and 2FA each time. 
-`steamcmd.exe +login {myLoginName} +workshop_build_item {ModName}.vdf +quit`
+`steamcmd.exe +login {myLoginName} {myPassword} +workshop_build_item {ModName}.vdf +quit`
 
 # Automation information
 For those seeking higher levels of integration and automation, you will notice that steamCMD can easily be automated with either batch or bash/shell scripts due to it supporting command line.

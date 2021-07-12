@@ -19,7 +19,7 @@ This guide assumes the following has already occurred/been procured:
 ## Step 1: Setup files
 ### Prep the content file folder
 1) Build the .tmod file. 
-2) Create a folder called "{ModName} Content Folder"
+2) Create a folder, suggest called "{ModName}". Name doesn't matter.
 3) Place the .tmod file, and its matching "Workshop.json" file inside this folder.
 
 ### Create the "{ModName}.vdf" file
@@ -29,13 +29,24 @@ This guide assumes the following has already occurred/been procured:
 "workshopitem"
 {
  "appid" "1281930"
- "publishedfileid" "YourPublishID"
- "contentfolder" "D:\\Content\\workshopitem"
+ "publishedfileid" "Your Publish ID"
+ "contentfolder" "Path To {ModName} Content Folder"
  "changenote" "Your Change Notes"
 }
 ```
-### Final Folder layout:
+### Final Folder layout using ExampleMod as an example:
 ![Screenshot 2021-07-11 182642](https://user-images.githubusercontent.com/59670736/125214725-c50dd080-e275-11eb-940a-fed6035ba0b8.png)
+
+With vdf contents:
+```
+"workshopitem"
+{
+ "appid" "1281930"
+ "publishedfileid" "2511506043"
+ "contentfolder" "D://ExampleFolder/ExampleMod Content Folder"
+ "changenote" "Example Change Notes"
+}
+```
 
 ## Step 2: Updating the Mod
 For simplicity purposes, say you know the Owner account username and password, or have access to it through a secured means.

@@ -35,7 +35,7 @@ This guide assumes the following has already occurred/been procured:
 }
 ```
 ### Final Folder layout using ExampleMod as an example:
-![Screenshot 2021-07-11 182642](https://user-images.githubusercontent.com/59670736/125214725-c50dd080-e275-11eb-940a-fed6035ba0b8.png)
+![image](https://user-images.githubusercontent.com/59670736/125214950-f5a23a00-e276-11eb-993d-71425a342367.png)
 
 With vdf contents:
 ```
@@ -43,7 +43,7 @@ With vdf contents:
 {
  "appid" "1281930"
  "publishedfileid" "2511506043"
- "contentfolder" "D://ExampleFolder/ExampleMod Content Folder"
+ "contentfolder" "D://ExampleFolder/ExampleMod"
  "changenote" "Example Change Notes"
 }
 ```

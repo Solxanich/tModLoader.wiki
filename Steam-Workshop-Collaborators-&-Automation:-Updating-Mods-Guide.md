@@ -34,13 +34,15 @@ This guide assumes the following has already occurred/been procured:
  "changenote" "Your Change Notes"
 }
 ```
+### Final Folder layout:
+![Screenshot 2021-07-11 182642](https://user-images.githubusercontent.com/59670736/125214725-c50dd080-e275-11eb-940a-fed6035ba0b8.png)
 
 ## Step 2: Updating the Mod
 For simplicity purposes, say you know the Owner account username and password, or have access to it through a secured means.
 The owners account username is: myLoginName. The password is: myPassword.
 
 You can then use the following CommandLine input to update the Mod:
-`steamcmd.exe +login {myLoginName} {myPassword} +workshop_build_item {FileLocation}\{ModName}.vdf +quit`
+`steamcmd.exe +login {myLoginName} {myPassword} +workshop_build_item {ModName}.vdf +quit`
 
 # Automation information
 For those seeking higher levels of integration and automation, you will notice that steamCMD can easily be automated with either batch or bash/shell scripts due to it supporting command line.

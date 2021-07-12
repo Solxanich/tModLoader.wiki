@@ -1,6 +1,6 @@
 # Warnings:
 This method does not support the following:
-1) Updating any other data outside of ChangeNotes and the files themselves. This includes cloud metadata, such as the "version" data, stored on the workshop itself. 
+1) Updating any other data outside of ChangeNotes and the files themselves. This includes cloud metadata, such as the "version" data, stored on the workshop itself. For the most part, this won't affect your mod as the vast majority of data doesn't change after the initial publishing.
 
 # Getting Started
 This guide assumes the following has already occurred/been procured:

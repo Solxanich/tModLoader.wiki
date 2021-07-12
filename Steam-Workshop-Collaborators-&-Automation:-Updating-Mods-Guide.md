@@ -1,6 +1,7 @@
 # Warnings:
 This method does not support the following:
 1) Updating any other data outside of ChangeNotes and the files themselves. This includes cloud metadata, such as the "version" data, stored on the workshop itself. For the most part, this won't affect your mod as the vast majority of data doesn't change after the initial publishing.
+2) As a workaround to the versioning issue, you can elect to include the Version at the end of the display name when doing the update. This Version should match that of build.txt. This guide will presume you are using the workaround. If you elect not to use this workaround, you can skip inclusion of "title" field in the .vdf file.
 
 # Getting Started
 This guide assumes the following has already occurred/been procured:
@@ -32,6 +33,7 @@ This guide assumes the following has already occurred/been procured:
  "publishedfileid" "Your Publish ID"
  "contentfolder" "Path To {ModName} Content Folder"
  "changenote" "Your Change Notes"
+ "title" "[1.4 Alpha] {ModDisplayName} {version}"
 }
 ```
 ### Final Folder layout using ExampleMod as an example:
@@ -45,6 +47,7 @@ With vdf contents:
  "publishedfileid" "2511506043"
  "contentfolder" "D://ExampleFolder/ExampleMod"
  "changenote" "Example Change Notes"
+ "title" "[1.4 Alpha] ExampleMod v0.12.1.0"
 }
 ```
 
@@ -57,8 +60,8 @@ You can then use the following CommandLine to initialize the Directory with your
 You can then use the following CommandLine input to update the Mod without needing to provide your password/2FA thereafter:
 `steamcmd.exe +login {myLoginName} +workshop_build_item {ModName}.vdf +quit`
 
-However, if you are security sensitive, you have the option to delete all the files SteamCmd generates, and use the following command anytime you want to update your mod. You'll have to provide your password and 2FA each time. 
-`steamcmd.exe +login {myLoginName} {myPassword} +workshop_build_item {ModName}.vdf +quit`
+However, if you are security sensitive you have the option to delete all the files SteamCmd generates, and use the following command anytime you want to update your mod. Likewise, if you login to Desktop Steam elsewise, this will also void the cached credentials. You'll have to provide your password and 2FA each time. 
+`steamcmd.exe +login {myLoginName} {myPassword} {Optional:Steam Guard Code} +workshop_build_item {ModName}.vdf +quit`
 
 # Automation information
 For those seeking higher levels of integration and automation, you will notice that steamCMD can easily be automated with either batch or bash/shell scripts due to it supporting command line.

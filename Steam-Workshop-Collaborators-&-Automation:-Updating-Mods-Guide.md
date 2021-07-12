@@ -51,9 +51,14 @@ With vdf contents:
 ## Step 2: Updating the Mod
 For simplicity purposes, say you know the Owner account username and password, or have access to it through a secured means.
 The owners account username is: myLoginName. The password is: myPassword.
+You can then use the following CommandLine to initialize the Directory with your login information. Note, be very careful with this program as it can store your credentials in the nearby files! If you have 2 factor authentication, you will be prompted when entering this command.
+`steamcmd.exe +login {myLoginName} +quit`
 
-You can then use the following CommandLine input to update the Mod:
-`steamcmd.exe +login {myLoginName} {myPassword} +workshop_build_item {ModName}.vdf +quit`
+You can then use the following CommandLine input to update the Mod without needing to provide your password/2FA thereafter:
+`steamcmd.exe +login {myLoginName} +workshop_build_item {ModName}.vdf +quit`
+
+However, if you are security sensitive, you have the option to delete all the files SteamCmd generates, and use the following command anytime you want to update your mod. You'll have to provide your password and 2FA each time. 
+`steamcmd.exe +login {myLoginName} +workshop_build_item {ModName}.vdf +quit`
 
 # Automation information
 For those seeking higher levels of integration and automation, you will notice that steamCMD can easily be automated with either batch or bash/shell scripts due to it supporting command line.
@@ -62,4 +67,6 @@ As such, it is quite feasible to setup a script to perform all the manual action
 
 Expanding this concept further to something such as Github Actions, where one can store Password and Username via secrets alongside executing scripts, it becomes significantly easier to auto-build new releases of a mod while having multiple different contributors/collaborators.
 
-However, do note that Steam Guard (ie 2 factor authentication) still applies in SteamCmd, so due consideration to this fact may be required.
+## Regarding Login Management
+In the future, I'd prefer to see API tokens associated to an account instead of user credentials. If Steam ever makes this possible, please reach out to have this guide updated to use those.
+For now, just be smart. Know your risks in using SteamCmd with your Steam account, and plan accordingly.

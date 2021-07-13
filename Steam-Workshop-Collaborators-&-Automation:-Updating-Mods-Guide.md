@@ -54,6 +54,7 @@ With vdf contents:
 ## Step 2: Updating the Mod
 For simplicity purposes, say you know the Owner account username and password, or have access to it through a secured means.
 The owners account username is: myLoginName. The password is: myPassword.
+
 NOTE: At this juncture, you may wish to consider creating a new account for this, so as to be secure on your main account. However, do note that the original account that uploaded the item to Workshop & the account that updates it must match, in addition to that account must own tModLoader on Steam.
 
 You can then use the following CommandLine to initialize the Directory with your login information. Note, be very careful with this program as it can store your credentials in the nearby files! If you have 2 factor authentication, you will be prompted when entering this command.

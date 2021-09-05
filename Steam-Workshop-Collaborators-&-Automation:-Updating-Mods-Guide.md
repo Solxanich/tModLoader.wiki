@@ -33,7 +33,7 @@ This guide assumes the following has already occurred/been procured:
  "publishedfileid" "Your Publish ID"
  "contentfolder" "Path To {ModName} Content Folder"
  "changenote" "Your Change Notes"
- "title" "[1.4 Alpha] {ModDisplayName} {version}"
+ "description" "[quote=GithubActions(Don't Modify)]Version {modversion} built for tModLoader v{tmodloaderversion}[/quote] {Remaining Description}"
 }
 ```
 ### Final Folder layout using ExampleMod as an example:
@@ -47,7 +47,7 @@ With vdf contents:
  "publishedfileid" "2511506043"
  "contentfolder" "D://ExampleFolder/ExampleMod"
  "changenote" "Example Change Notes"
- "title" "[1.4 Alpha] ExampleMod v0.12.1.0"
+ "description" "[quote=GithubActions(Don't Modify)]Version 1.5.0.1 built for tModLoader v0.12.0.0[/quote] {Remaining Description}"
 }
 ```
 

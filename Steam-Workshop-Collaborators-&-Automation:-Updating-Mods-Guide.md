@@ -1,7 +1,5 @@
 # Warnings:
-This method does not support the following:
-1) Updating any other data outside of ChangeNotes and the files themselves. This includes cloud metadata, such as the "version" data, stored on the workshop itself. For the most part, this won't affect your mod as the vast majority of data doesn't change after the initial publishing.
-2) As a workaround to the versioning issue, you can elect to include the Version at the end of the display name when doing the update. This Version should match that of build.txt. This guide will presume you are using the workaround. If you elect not to use this workaround, you can skip inclusion of "title" field in the .vdf file.
+This method puts your steam credentials at higher risk. There is no way to ignore this fact; please be safe as such!
 
 # Getting Started
 This guide assumes the following has already occurred/been procured:
@@ -12,67 +10,49 @@ This guide assumes the following has already occurred/been procured:
 
 2b) You will need the AppID of tmodloader. This is 1281930.
 
-2c) You will need SteamCMD. https://developer.valvesoftware.com/wiki/SteamCMD
+2c) You will need SteamCMD. 
 
-2d) The "Workshop.json" that can be found alongside the .tmod file when downloaded from the Workshop. 
+3) You've looked at how ExampleMod publishing is done here: https://github.com/tModLoader/tModLoader/blob/1.4/.github/workflows/build.yml
 
 # Manual Guide. Recommended for familiarizing yourself.
 ## Step 1: Setup files
-### Prep the content file folder
-1) Build the .tmod file. 
-2) Create a folder, suggest called "{ModName}". Name doesn't matter.
-3) Place the .tmod file, and its matching "Workshop.json" file inside this folder.
+### Get tModLoader
+1) Download SteamCMD from https://developer.valvesoftware.com/wiki/SteamCMD and place in a folder called 'Publishing/SteamCMD'
+1) Run SteamCMD with command line arguments to install tmodloader's 1.4-stable branch:
+`steamcmd.exe +force_install_dir ../tmod +login anonymous +app_update 1281930 +quit`
+2) Wait for SteamCMD to finish downloading tmodloader. This can take a few minutes. It will place tmodloader files in a folder called 'Publishing/tmod'
 
-### Create the "{ModName}.vdf" file
-1) Create a .txt file, and rename its extension to .vdf
-2) Insert the following text in the file:
-```
-"workshopitem"
-{
- "appid" "1281930"
- "publishedfileid" "Your Publish ID"
- "contentfolder" "Path To {ModName} Content Folder"
- "changenote" "Your Change Notes"
- "description" "[quote=GithubActions(Don't Modify)]Version {modversion} built for tModLoader v{tmodloaderversion}[/quote] {Remaining Description}"
-}
-```
-### Final Folder layout using ExampleMod as an example:
-![image](https://user-images.githubusercontent.com/59670736/125214950-f5a23a00-e276-11eb-993d-71425a342367.png)
+### Prep Mod
+1) Download the copy of your published files to so you don't upset your preview/stable/old file copies
+Bash Script:
+`publishid="2615761271"
+ steamcmd.exe +force_install_dir "Publishing/Mod" +login anonymous +workshop_download_item 1281930 $publishid +quit
+`
+2) Your existing mod files should now be found at `publishedfolder=Publishing/Mod//steamapps/workshop/content/1281930/$publishid`. Verify presence
+3) Write your new version information to build.txt `<version> >> <path>/build.txt`
 
-With vdf contents:
-```
-"workshopitem"
-{
- "appid" "1281930"
- "publishedfileid" "2511506043"
- "contentfolder" "D://ExampleFolder/ExampleMod"
- "changenote" "Example Change Notes"
- "description" "[quote=GithubActions(Don't Modify)]Version 1.5.0.1 built for tModLoader v0.12.0.0[/quote] {Remaining Description}"
-}
-```
+## Step 2: Build
+1) Calculate your 'ciprep' launch arguments:
+`ciprep="-ciprep \"<changenotes>\" -publishedmodfiles \"$publishedfolder\" -uploadfolder \"<where all the files should end up at end of github run>\"`
+2) Calculate and export your ExtraBuildModFlags launch arguments to the active terminal:
+`ExtraBuildModFlags="$ciprep -tmlsavedirectory <path>`
+3) Run `dotnet build` on your project: 
+`dotnet build <myproject>.csproj --nologo`
 
-## Step 2: Updating the Mod
-For simplicity purposes, say you know the Owner account username and password, or have access to it through a secured means.
-The owners account username is: myLoginName. The password is: myPassword.
-
-NOTE: At this juncture, you may wish to consider creating a new account for this, so as to be secure on your main account. However, do note that the original account that uploaded the item to Workshop & the account that updates it must match, in addition to that account must own tModLoader on Steam.
-
-You can then use the following CommandLine to initialize the Directory with your login information. Note, be very careful with this program as it can store your credentials in the nearby files! If you have 2 factor authentication, you will be prompted when entering this command.
-`steamcmd.exe +login {myLoginName} +quit`
-
-You can then use the following CommandLine input to update the Mod without needing to provide your password/2FA thereafter:
-`steamcmd.exe +login {myLoginName} +workshop_build_item {ModName}.vdf +quit`
-
-However, if you are security sensitive you have the option to delete all the files SteamCmd generates, and use the following command anytime you want to update your mod. Likewise, if you login to Desktop Steam elsewise, this will also void the cached credentials. You'll have to provide your password and 2FA each time. 
-`steamcmd.exe +login {myLoginName} {myPassword} {Optional:Steam Guard Code} +workshop_build_item {ModName}.vdf +quit`
-
-# Automation information
-For those seeking higher levels of integration and automation, you will notice that steamCMD can easily be automated with either batch or bash/shell scripts due to it supporting command line.
-Further still, mod building [something about command line mod building].
-As such, it is quite feasible to setup a script to perform all the manual actions, for a particular mod, and have it auto-update the mod on Workshop. 
-
-Expanding this concept further to something such as Github Actions, where one can store Password and Username via secrets alongside executing scripts, it becomes significantly easier to auto-build new releases of a mod while having multiple different contributors/collaborators.
+## Step 3: Upload
+1) Setup SteamCMD with the account that can publish. Explicit instructions aren't provided - it is up to you to ensure account security is maximized. tModLoader's build.yml contains one possible option in its 'Setup Authentication Files' step.
+2) Use the following bash script based on the assumption that the working directory is the one provided earlier as -uploadfolder. 
+```echo "Attempting to publish ExampleMod"
+echo publish.vdf contents:
+cat publish.vdf
+echo workshop.json contents:
+cat Workshop/workshop.json
+steamcmd +login "${{ secrets.STEAM_USERNAME }}" "${{ secrets.STEAM_PASSWORD }}" +workshop_build_item "<uploadfolderPath>/publish.vdf" +quit
+echo publish.vdf contents:
+cat publish.vdf
+echo Done```
+3) You are done! Cleanup the workspace as required.
 
 ## Regarding Login Management
-In the future, I'd prefer to see API tokens associated to an account instead of user credentials. If Steam ever makes this possible, please reach out to have this guide updated to use those.
-For now, just be smart. Know your risks in using SteamCmd with your Steam account, and plan accordingly.
+This subjects your steam credentials to be at elevated risk since they are needed to be able to publish the mod.
+If using this in any online capabilities, please be smart and cautious so you can defend your credentials to the fullest.

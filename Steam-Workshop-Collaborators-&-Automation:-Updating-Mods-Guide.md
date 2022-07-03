@@ -25,9 +25,10 @@ This guide assumes the following has already occurred/been procured:
 ### Prep Mod
 1) Download the copy of your published files to so you don't upset your preview/stable/old file copies
 Bash Script:
-`publishid="2615761271"
- steamcmd.exe +force_install_dir "Publishing/Mod" +login anonymous +workshop_download_item 1281930 $publishid +quit
-`
+```
+publishid="2615761271"
+steamcmd.exe +force_install_dir "Publishing/Mod" +login anonymous +workshop_download_item 1281930 $publishid +quit
+```
 2) Your existing mod files should now be found at `publishedfolder=Publishing/Mod//steamapps/workshop/content/1281930/$publishid`. Verify presence
 3) Write your new version information to build.txt `<version> >> <path>/build.txt`
 

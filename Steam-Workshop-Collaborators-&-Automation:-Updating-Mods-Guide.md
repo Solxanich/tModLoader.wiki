@@ -18,9 +18,11 @@ This guide assumes the following has already occurred/been procured:
 ## Step 1: Setup files
 ### Get tModLoader
 1) Download SteamCMD from https://developer.valvesoftware.com/wiki/SteamCMD and place in a folder called 'Publishing/SteamCMD'
-1) Run SteamCMD with command line arguments to install tmodloader's 1.4-stable branch:
-`steamcmd.exe +force_install_dir ../tmod +login anonymous +app_update 1281930 +quit`
-2) Wait for SteamCMD to finish downloading tmodloader. This can take a few minutes. It will place tmodloader files in a folder called 'Publishing/tmod'
+2) Run SteamCMD with command line arguments to install tmodloader's 1.4-stable branch:
+```
+steamcmd.exe +force_install_dir ../tmod +login anonymous +app_update 1281930 +quit
+```
+3) Wait for SteamCMD to finish downloading tmodloader. This can take a few minutes. It will place tmodloader files in a folder called 'Publishing/tmod'
 
 ### Prep Mod
 1) Download the copy of your published files to so you don't upset your preview/stable/old file copies
@@ -29,16 +31,25 @@ Bash Script:
 publishid="2615761271"
 steamcmd.exe +force_install_dir "Publishing/Mod" +login anonymous +workshop_download_item 1281930 $publishid +quit
 ```
-2) Your existing mod files should now be found at `publishedfolder=Publishing/Mod//steamapps/workshop/content/1281930/$publishid`. Verify presence
+2) Your existing mod files should now be found at the following location. Verify presence.
+```
+publishedfolder=Publishing/Mod//steamapps/workshop/content/1281930/$publishid
+```
 3) Write your new version information to build.txt `<version> >> <path>/build.txt`
 
 ## Step 2: Build
 1) Calculate your 'ciprep' launch arguments:
-`ciprep="-ciprep \"<changenotes>\" -publishedmodfiles \"$publishedfolder\" -uploadfolder \"<where all the files should end up at end of github run>\"`
+```
+ciprep="-ciprep \"<changenotes>\" -publishedmodfiles \"$publishedfolder\" -uploadfolder \"<where all the files should end up at end of github run>\"
+```
 2) Calculate and export your ExtraBuildModFlags launch arguments to the active terminal:
-`ExtraBuildModFlags="$ciprep -tmlsavedirectory <path>`
+```
+ExtraBuildModFlags="$ciprep -tmlsavedirectory <path>
+```
 3) Run `dotnet build` on your project: 
-`dotnet build <myproject>.csproj --nologo`
+```
+dotnet build <myproject>.csproj --nologo
+```
 
 ## Step 3: Upload
 1) Setup SteamCMD with the account that can publish. Explicit instructions aren't provided - it is up to you to ensure account security is maximized. tModLoader's build.yml contains one possible option in its 'Setup Authentication Files' step.

@@ -14,7 +14,7 @@ This guide assumes the following has already occurred/been procured:
 
 3) You've looked at how ExampleMod publishing is done here: https://github.com/tModLoader/tModLoader/blob/1.4/.github/workflows/build.yml
 
-# Manual Guide to publishing via SteamCMD
+# Guide to publishing via SteamCMD (requires scripting knowledge)
 ## Step 1: Setup files
 ### Get tModLoader
 1) Download SteamCMD from https://developer.valvesoftware.com/wiki/SteamCMD and place in a folder called 'Publishing/SteamCMD'

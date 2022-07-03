@@ -53,7 +53,7 @@ dotnet build <myproject>.csproj --nologo
 
 ## Step 3: Upload
 1) Setup SteamCMD with the account that can publish. Explicit instructions aren't provided - it is up to you to ensure account security is maximized. tModLoader's build.yml contains one possible option in its 'Setup Authentication Files' step.
-2) Use the following bash script based on the assumption that the working directory is the one provided earlier as -uploadfolder. 
+2) Use the following bash script based on the assumption that the working directory is the one provided earlier as `-uploadfolder`. 
 ```
 echo "Attempting to publish ExampleMod"
 echo publish.vdf contents:
